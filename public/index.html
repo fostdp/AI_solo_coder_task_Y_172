@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>地铁隧道盾构推进模拟</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>地铁隧道盾构推进模拟系统</h1>
+      <div class="status-bar">
+        <span id="connection-status" class="status-connected">● 已连接</span>
+        <span id="simulation-time">模拟时间: 00:00</span>
+        <button id="clear-data" class="btn btn-danger">清空数据</button>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="control-panel">
+        <div class="panel-section">
+          <h2>掘进参数控制</h2>
+          
+          <div class="control-group">
+            <label for="advance-rate">推进速度 (mm/min)</label>
+            <input type="range" id="advance-rate" min="0" max="10" step="0.1" value="2.0">
+            <div class="value-display">
+              <span id="advance-rate-value">2.0</span> mm/min
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="earth-pressure">掌子面土压 (kPa)</label>
+            <input type="range" id="earth-pressure" min="50" max="500" step="10" value="200">
+            <div class="value-display">
+              <span id="earth-pressure-value">200</span> kPa
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="cutter-speed">刀盘转速 (rpm)</label>
+            <input type="range" id="cutter-speed" min="0.5" max="3" step="0.1" value="1.2">
+            <div class="value-display">
+              <span id="cutter-speed-value">1.2</span> rpm
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="screw-conveyor">螺旋输送机转速 (rpm)</label>
+            <input type="range" id="screw-conveyor" min="0" max="20" step="0.5" value="8">
+            <div class="value-display">
+              <span id="screw-conveyor-value">8.0</span> rpm
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>注浆与沉降控制</h2>
+          
+          <div class="control-group">
+            <label for="grouting-fill-rate">盾尾注浆填充率 (%)</label>
+            <input type="range" id="grouting-fill-rate" min="0" max="100" step="5" value="80">
+            <div class="value-display">
+              <span id="grouting-fill-rate-value">80</span> %
+            </div>
+            <div class="hint-text" style="font-size:11px;color:#90a4ae;margin-top:4px">
+              填充率越高，间隙被填充越多，沉降越小
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="grouting-pressure">注浆压力 (kPa)</label>
+            <input type="range" id="grouting-pressure" min="100" max="500" step="20" value="300">
+            <div class="value-display">
+              <span id="grouting-pressure-value">300</span> kPa
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>实时监测数据</h2>
+          
+          <div class="data-display">
+            <div class="data-item">
+              <span class="data-label">推力</span>
+              <span class="data-value"><span id="thrust-value">8000</span> kN</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">扭矩</span>
+              <span class="data-value"><span id="torque-value">1500</span> kN·m</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">掘进距离</span>
+              <span class="data-value"><span id="distance-value">0.00</span> m</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">最大沉降</span>
+              <span class="data-value warning"><span id="max-settlement-value">0.00</span> mm</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">土压平衡系数</span>
+              <span class="data-value"><span id="balance-coefficient">1.00</span></span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">掘进效率</span>
+              <span class="data-value"><span id="efficiency-value">0</span>%</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">涌水量</span>
+              <span class="data-value" id="water-inflow-container"><span id="water-inflow-value">0.00</span> L/h</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">水力梯度</span>
+              <span class="data-value"><span id="hydraulic-gradient-value">0.00</span></span>
+            </div>
+            <div class="data-item full-width">
+              <span class="data-label">渗流状态</span>
+              <span class="data-value" id="seepage-status">
+                <span id="seepage-status-text">正常</span>
+              </span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">有效间隙</span>
+              <span class="data-value"><span id="effective-gap-value">0.00</span> mm</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">填充率</span>
+              <span class="data-value"><span id="fill-ratio-value">0</span>%</span>
+            </div>
+            <div class="data-item">
+              <span class="data-label">体积损失率</span>
+              <span class="data-value"><span id="volume-loss-value">0.00</span>%</span>
+            </div>
+            <div class="data-item full-width">
+              <span class="data-label">沉降修正系数</span>
+              <span class="data-value"><span id="settlement-multiplier-value">1.00</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>模拟控制</h2>
+          <div class="button-group">
+            <button id="start-btn" class="btn btn-primary">开始模拟</button>
+            <button id="pause-btn" class="btn btn-warning" disabled>暂停</button>
+            <button id="reset-btn" class="btn btn-secondary">重置</button>
+          </div>
+          <div class="button-group">
+            <button id="save-btn" class="btn btn-success">保存快照</button>
+            <button id="load-btn" class="btn btn-info">加载数据</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h2>地质参数</h2>
+          <div class="control-group">
+            <label for="soil-type">土层类型</label>
+            <select id="soil-type">
+              <option value="sand">砂土</option>
+              <option value="clay" selected>黏土</option>
+              <option value="silt">粉土</option>
+              <option value="rock">岩石</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="groundwater-level">地下水位 (m)</label>
+            <input type="number" id="groundwater-level" value="5" min="0" max="20" step="0.5">
+          </div>
+          <div class="control-group">
+            <label for="tunnel-depth">隧道埋深 (m)</label>
+            <input type="number" id="tunnel-depth" value="15" min="5" max="40" step="1">
+          </div>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <div class="canvas-header">
+          <h2>盾构隧道纵断面图</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-color" style="background:#4CAF50"></span>盾构机</span>
+            <span class="legend-item"><span class="legend-color" style="background:#8B4513"></span>隧道衬砌</span>
+            <span class="legend-item"><span class="legend-color" style="background:#64B5F6"></span>地下水位</span>
+            <span class="legend-item"><span class="legend-color" style="background:#FF5722"></span>沉降槽</span>
+            <span class="legend-item"><span class="legend-color" style="background:#9C27B0"></span>注浆区</span>
+          </div>
+        </div>
+        <canvas id="main-canvas" width="900" height="500"></canvas>
+        
+        <div class="canvas-header" style="margin-top:20px">
+          <h2>地表沉降曲线</h2>
+        </div>
+        <canvas id="settlement-canvas" width="900" height="250"></canvas>
+        
+        <div class="canvas-header" style="margin-top:20px">
+          <h2>土体压力与渗流分布</h2>
+        </div>
+        <canvas id="pressure-canvas" width="900" height="200"></canvas>
+
+        <div class="canvas-header" style="margin-top:20px">
+          <h2>三维隧道与沉降剖面</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-color" style="background:#1976D2"></span>隧道</span>
+            <span class="legend-item"><span class="legend-color" style="background:#FF5722"></span>沉降面</span>
+            <span class="legend-item"><span class="legend-color" style="background:#FFC107"></span>盾构机</span>
+            <span class="legend-item"><span class="legend-color" style="background:#4CAF50"></span>地层剖面</span>
+          </div>
+        </div>
+        <canvas id="tunnel-3d-canvas" width="900" height="320"></canvas>
+
+        <div class="canvas-header" style="margin-top:20px">
+          <h2>沉降剖面动画</h2>
+          <div class="legend">
+            <span class="legend-item"><span class="legend-color" style="background:#2196F3"></span>当前</span>
+            <span class="legend-item"><span class="legend-color" style="background:#F44336"></span>历史轨迹</span>
+            <span class="legend-item"><span class="legend-color" style="background:#FF9800"></span>预警线</span>
+          </div>
+        </div>
+        <canvas id="settlement-profile-canvas" width="900" height="220"></canvas>
+
+        <div class="canvas-header" style="margin-top:20px">
+          <h2>实时告警中心</h2>
+          <div style="font-size:12px;color:#90a4ae">阈值: 预警=20mm / 临界=50mm</div>
+        </div>
+        <div id="alert-center" class="alert-center"></div>
+      </div>
+    </div>
+
+    <div class="data-panel">
+      <h2>掘进参数与沉降历史记录</h2>
+      <div class="table-container">
+        <table id="history-table">
+          <thead>
+            <tr>
+              <th>时间</th>
+              <th>推进速度</th>
+              <th>土压</th>
+              <th>注浆率</th>
+              <th>最大沉降</th>
+              <th>涌水量</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="history-body">
+            <tr><td colspan="7" style="text-align:center;color:#999">暂无数据</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script src="simulation.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
